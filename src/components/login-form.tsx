@@ -1,0 +1,69 @@
+import { useState, type FormEvent } from 'react'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { ErrorMessage } from '@/components/status-message'
+
+export function LoginForm({ client }: { client: SupabaseClient }) {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    const { error } = await client.auth.signInWithPassword({ email, password })
+    setBusy(false)
+    if (error) {
+      setError(
+        error.code === 'invalid_credentials'
+          ? 'Email və ya şifrə yanlışdır'
+          : 'Daxil olmaq alınmadı. Bir az sonra yenidən cəhd et.',
+      )
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Daxil ol</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form className="flex flex-col gap-4" onSubmit={submit}>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="username"
+              required
+              className="h-11"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="password">Şifrə</Label>
+            <Input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              className="h-11"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </div>
+          {error && <ErrorMessage>{error}</ErrorMessage>}
+          <Button type="submit" className="h-11" disabled={busy}>
+            Daxil ol
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  )
+}

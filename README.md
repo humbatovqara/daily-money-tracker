@@ -1,0 +1,44 @@
+# Günlük limit
+
+Xərclik pulu maaşdan maaşa qədər olan günlərə bölür və hər gün nə qədər qaldığını hesablayır.
+
+- **Günün qalığı** = günlük limit − xərc + gəlir (limit aşılanda mənfi olur)
+- **Toplam qalıq** = dövrün əvvəlindən bu günə qədər günlük qalıqların cəmi
+- Qeyd olmayan gün 0 xərc sayılır
+
+## Kompüterdə işə salmaq
+
+```
+npm install
+npm run dev
+```
+
+`.env.local` faylı yoxdursa, tətbiq sınaq rejimində işləyir: məlumat yalnız həmin brauzerdə qalır
+və sonradan Supabase-ə köçürülmür.
+
+## Supabase (sinxronizasiya)
+
+1. [supabase.com](https://supabase.com) saytında hesab və yeni layihə yarat.
+2. **SQL Editor** bölməsində [supabase/schema.sql](supabase/schema.sql) faylının məzmununu yapışdırıb **Run** düyməsini bas.
+3. **Authentication → Users → Add user** ilə özünə email və şifrə yarat (**Auto Confirm User** seçili olsun).
+4. **Authentication** ayarlarında yeni istifadəçi qeydiyyatını (sign up) söndür.
+5. `.env.example` faylını `.env.local` adı ilə kopyala, layihənin URL-ni və **publishable** açarını yaz.
+   **Secret** açarı heç vaxt bura yazma.
+6. `npm run dev` əmrini yenidən başlat. Giriş ekranı açılmalıdır.
+
+## Telefonda istifadə
+
+1. Layihəni Vercel və ya Netlify kimi xidmətdə yerləşdir (build: `npm run build`, qovluq: `dist`).
+   `.env.local` faylındakı iki dəyişəni orada da əlavə et.
+2. iPhone-da saytı Safari ilə aç: **Paylaş → Ana ekrana əlavə et**.
+
+## Kodun quruluşu
+
+| Qovluq | Nə var |
+|---|---|
+| `src/lib/budget.ts` | bütün hesablamalar (testlər: `budget.test.ts`) |
+| `src/lib/store/` | məlumatın saxlanması: Supabase və ya brauzer |
+| `src/hooks/` | məlumatın yüklənməsi və dəyişdirilməsi |
+| `src/components/` | ekranlar; `ui/` içində shadcn komponentləri |
+
+Yoxlamalar: `npm test`, `npm run lint`, `npm run build`
