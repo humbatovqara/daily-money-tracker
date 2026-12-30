@@ -1,11 +1,9 @@
 export const styles = {
   root: 'flex flex-col gap-4',
-  back: '-ml-2 h-10 self-start px-2',
-  navigation: 'flex items-center justify-between',
-  navButton: 'size-11',
-  heading: 'text-center',
-  dates: 'font-medium',
-  amount: 'text-sm text-muted-foreground',
-  actions: 'grid grid-cols-2 gap-2',
-  actionButton: 'h-10',
+  navigation: 'flex items-center justify-between gap-2',
+  navButton: 'size-11 rounded-full',
+  dates: 'text-base font-medium',
+  content: 'flex flex-col gap-4',
+  actions: 'grid grid-cols-2 divide-x p-0',
+  action: 'h-11 rounded-none',
 }

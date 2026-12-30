@@ -10,5 +10,4 @@ export interface DayViewProps {
   today: DateString
   onAdd: (entry: NewEntry) => Promise<void>
   onDelete: (id: string) => Promise<void>
-  onOpenTable: () => void
 }

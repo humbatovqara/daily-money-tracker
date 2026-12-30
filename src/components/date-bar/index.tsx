@@ -1,15 +1,10 @@
-import { useState } from 'react'
-import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon, Undo2Icon } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon, Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { DayCalendar } from '@/components/day-calendar'
 import { addDays, formatRelativeDay } from '@/lib/date'
 import { styles } from './styles'
 import type { DateBarProps } from './types'
 
-export function DateBar(props: DateBarProps) {
-  const { date, today, isSelectable, onSelect } = props
-  const [open, setOpen] = useState(false)
+export function DateBar({ date, today, isSelectable, onSelect }: DateBarProps) {
   const previous = addDays(date, -1)
   const next = addDays(date, 1)
 
@@ -17,7 +12,7 @@ export function DateBar(props: DateBarProps) {
     <div className={styles.root}>
       <div className={styles.bar}>
         <Button
-          variant="ghost"
+          variant="outline"
           className={styles.arrow}
           aria-label="Əvvəlki gün"
           disabled={!isSelectable(previous)}
@@ -25,24 +20,9 @@ export function DateBar(props: DateBarProps) {
         >
           <ChevronLeftIcon />
         </Button>
-
-        <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger render={<Button variant="outline" className={styles.trigger} />}>
-            <CalendarDaysIcon /> {formatRelativeDay(date, today)}
-          </PopoverTrigger>
-          <PopoverContent className={styles.popover}>
-            <DayCalendar
-              {...props}
-              onSelect={(day) => {
-                setOpen(false)
-                onSelect(day)
-              }}
-            />
-          </PopoverContent>
-        </Popover>
-
+        <h1 className={styles.title}>{formatRelativeDay(date, today)}</h1>
         <Button
-          variant="ghost"
+          variant="outline"
           className={styles.arrow}
           aria-label="Növbəti gün"
           disabled={!isSelectable(next)}

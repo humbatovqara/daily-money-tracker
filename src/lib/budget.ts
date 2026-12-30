@@ -63,16 +63,15 @@ export function buildDayRows(period: Period, entries: Entry[], today: DateString
   return rows
 }
 
-/** Days with a negative balance, across all periods the entries fall into. */
-export function findOverspentDays(
+/** What was left of the limit on each past day of a range, across periods. */
+export function getDayBalances(
   periods: Period[],
   entries: Entry[],
-  today: DateString,
-): DateString[] {
-  return periods.flatMap((period) =>
-    buildDayRows(period, entries, today)
-      .filter((row) => row.left < 0)
-      .map((row) => row.date),
+  { from, to, today }: { from: DateString; to: DateString; today: DateString },
+): Map<DateString, Qepik> {
+  const rows = periods.flatMap((period) => buildDayRows(period, entries, today))
+  return new Map(
+    rows.filter((row) => from <= row.date && row.date <= to).map((row) => [row.date, row.left]),
   )
 }
 

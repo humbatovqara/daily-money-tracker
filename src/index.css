@@ -140,3 +140,10 @@
     }
   }
 }
+
+/* Keeps focused and scrolled-to content above the phone navigation. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}

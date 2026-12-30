@@ -9,9 +9,10 @@ export interface PeriodsViewProps {
   period: Period
   /** Entries of the shown period; null while they load. */
   entries: Entry[] | null
+  /** The day open in the day view. */
+  date: DateString
   today: DateString
   onSelectPeriod: (id: string) => void
   onSavePeriod: (draft: PeriodDraft) => Promise<void>
   onOpenDay: (date: DateString) => void
-  onBack: () => void
 }

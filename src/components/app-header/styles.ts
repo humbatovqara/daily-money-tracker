@@ -1,5 +1,6 @@
 export const styles = {
-  root: '-mx-4 mb-4 flex h-12 items-center justify-between gap-4 border-b px-4 pb-3',
-  brand: 'flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight',
+  root: 'border-b',
+  content: 'mx-auto flex h-14 w-full max-w-md items-center justify-between gap-4 px-4 lg:h-16 lg:max-w-6xl lg:px-8',
+  brand: 'flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight lg:text-base',
   logo: 'size-5 fill-current',
 }
