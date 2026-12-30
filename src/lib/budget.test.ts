@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildDayRows, findOverlap, findOverspentDays, type Entry, type Period } from './budget'
+import { buildDayRows, findOverlap, getDayBalances, type Entry, type Period } from './budget'
 import {
   countDays,
   formatDay,
@@ -55,10 +55,10 @@ describe('buildDayRows', () => {
   })
 })
 
-describe('findOverspentDays', () => {
+describe('getDayBalances', () => {
   it('uses the limit of the period each day belongs to', () => {
     const december = { ...november, id: 'd', startDate: '2026-12-01', endDate: '2026-12-30', amount: 90000 }
-    const days = findOverspentDays(
+    const balances = getDayBalances(
       [december, november],
       [
         entry('2026-11-29', 'expense', 2000), // exactly the limit
@@ -68,9 +68,16 @@ describe('findOverspentDays', () => {
         entry('2026-12-02', 'income', 600),
         entry('2026-12-03', 'expense', 3001),
       ],
-      '2026-12-10',
+      { from: '2026-11-29', to: '2026-12-31', today: '2026-12-04' },
     )
-    expect(days).toEqual(['2026-12-03', '2026-11-30'])
+    expect(Object.fromEntries(balances)).toEqual({
+      '2026-11-29': 0,
+      '2026-11-30': -500,
+      '2026-12-01': 500,
+      '2026-12-02': 100,
+      '2026-12-03': -1,
+      '2026-12-04': 3000,
+    })
   })
 
   it('covers every day a calendar page can show', () => {
