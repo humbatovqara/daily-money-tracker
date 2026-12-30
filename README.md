@@ -26,6 +26,12 @@ və sonradan Supabase-ə köçürülmür.
    **Secret** açarı heç vaxt bura yazma.
 6. `npm run dev` əmrini yenidən başlat. Giriş ekranı açılmalıdır.
 
+## Yeni istifadəçi
+
+Supabase-də **Authentication → Users → Add user → Create new user**: email, müvəqqəti şifrə,
+**Auto Confirm User** seçili. Hər istifadəçi tətbiqdə yalnız öz qeydlərini görür.
+Şifrəni tətbiqdən dəyişmək hələ mümkün deyil.
+
 ## Telefonda istifadə
 
 1. Layihəni Vercel və ya Netlify kimi xidmətdə yerləşdir (build: `npm run build`, qovluq: `dist`).
