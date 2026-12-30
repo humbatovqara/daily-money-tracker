@@ -14,5 +14,6 @@ export interface PeriodsViewProps {
   today: DateString
   onSelectPeriod: (id: string) => void
   onSavePeriod: (draft: PeriodDraft) => Promise<void>
+  onDeletePeriod: (id: string) => Promise<void>
   onOpenDay: (date: DateString) => void
 }

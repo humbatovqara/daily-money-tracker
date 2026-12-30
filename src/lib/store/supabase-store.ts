@@ -20,6 +20,9 @@ export function createSupabaseStore(client: SupabaseClient): Store {
       const periods = client.from('periods')
       await (id ? periods.update(row).eq('id', id) : periods.insert(row)).throwOnError()
     },
+    async deletePeriod(id) {
+      await client.from('periods').delete().eq('id', id).throwOnError()
+    },
     async listEntries(from, to) {
       const { data } = await client
         .from('entries')
