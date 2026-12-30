@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { ScanFaceIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ErrorMessage } from '@/components/error-message'
-import { passkeySupported, signInWithPasskey } from '@/lib/passkey'
+import { LoginHero } from '@/components/login-hero'
+import { PasswordInput } from '@/components/password-input'
+import { hasDevicePasskey, signInWithPasskey } from '@/lib/passkey'
 import { styles } from './styles'
 import type { LoginFormProps } from './types'
 
@@ -38,54 +39,59 @@ export function LoginForm({ client }: LoginFormProps) {
     if (message) setError(message)
   }
 
+  // Without a passkey on the device, iOS would only show a QR code.
+  const offerFaceId = hasDevicePasskey()
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Daxil ol</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form className={styles.form} onSubmit={submit}>
-          <div className={styles.field}>
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="username"
-              required
-              className={styles.control}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </div>
-          <div className={styles.field}>
-            <Label htmlFor="password">Şifrə</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              className={styles.control}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </div>
-          {error && <ErrorMessage>{error}</ErrorMessage>}
-          <Button type="submit" className={styles.control} disabled={busy}>
-            Daxil ol
-          </Button>
-          {passkeySupported && (
+    <div className={styles.root}>
+      <LoginHero />
+      <form className={styles.form} onSubmit={submit}>
+        {offerFaceId && (
+          <>
             <Button
               type="button"
-              variant="outline"
-              className={styles.control}
+              className={styles.button}
               disabled={busy}
               onClick={() => void signInWithFaceId()}
             >
               <ScanFaceIcon /> Face ID ilə daxil ol
             </Button>
-          )}
-        </form>
-      </CardContent>
-    </Card>
+            <div className={styles.divider}>və ya şifrə ilə</div>
+          </>
+        )}
+        <div className={styles.field}>
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="username"
+            required
+            className={styles.input}
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </div>
+        <div className={styles.field}>
+          <Label htmlFor="password">Şifrə</Label>
+          <PasswordInput
+            id="password"
+            autoComplete="current-password"
+            required
+            className={styles.input}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </div>
+        {error && <ErrorMessage>{error}</ErrorMessage>}
+        <Button
+          type="submit"
+          variant={offerFaceId ? 'outline' : 'default'}
+          className={styles.button}
+          disabled={busy}
+        >
+          Daxil ol
+        </Button>
+      </form>
+    </div>
   )
 }
