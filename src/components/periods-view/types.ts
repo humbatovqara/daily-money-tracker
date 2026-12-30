@@ -1,12 +1,17 @@
-import type { Period } from '@/lib/budget'
+import type { Entry, Period } from '@/lib/budget'
 import type { DateString } from '@/lib/date'
-import type { PeriodDraft, Store } from '@/lib/store/types'
+import type { PeriodDraft } from '@/lib/store/types'
 
 export interface PeriodsViewProps {
-  store: Store
-  /** Newest first, at least one. */
+  /** Newest first. */
   periods: Period[]
+  /** The one being shown. */
+  period: Period
+  /** Entries of the shown period; null while they load. */
+  entries: Entry[] | null
   today: DateString
-  refreshKey: number
+  onSelectPeriod: (id: string) => void
   onSavePeriod: (draft: PeriodDraft) => Promise<void>
+  onOpenDay: (date: DateString) => void
+  onBack: () => void
 }

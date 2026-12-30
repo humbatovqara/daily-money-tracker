@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-export interface PasskeySetupProps {
+export interface SignedInAppProps {
   client: SupabaseClient
+  email: string
 }

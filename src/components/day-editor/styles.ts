@@ -5,7 +5,8 @@ export const styles = {
   actions: 'grid grid-cols-2 gap-2',
   button: 'h-11',
   list: 'divide-y',
-  entry: 'flex items-center justify-between py-1 text-sm',
+  entry:
+    'flex items-center justify-between py-1 text-sm motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-2 motion-safe:duration-200',
   entryKind: 'text-muted-foreground',
   entryAmount: 'flex items-center gap-1 tabular-nums',
   deleteButton: 'size-10 text-muted-foreground',
