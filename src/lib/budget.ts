@@ -63,6 +63,19 @@ export function buildDayRows(period: Period, entries: Entry[], today: DateString
   return rows
 }
 
+/** Days with a negative balance, across all periods the entries fall into. */
+export function findOverspentDays(
+  periods: Period[],
+  entries: Entry[],
+  today: DateString,
+): DateString[] {
+  return periods.flatMap((period) =>
+    buildDayRows(period, entries, today)
+      .filter((row) => row.left < 0)
+      .map((row) => row.date),
+  )
+}
+
 export function findPeriod(periods: Period[], date: DateString): Period | undefined {
   return periods.find((p) => p.startDate <= date && date <= p.endDate)
 }

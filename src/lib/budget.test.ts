@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { buildDayRows, findOverlap, type Entry, type Period } from './budget'
+import { buildDayRows, findOverlap, findOverspentDays, type Entry, type Period } from './budget'
 import {
   countDays,
   formatDay,
   formatRelativeDay,
   fromLocalDate,
+  getCalendarRange,
   getMonthLaterEnd,
   toLocalDate,
 } from './date'
@@ -51,6 +52,29 @@ describe('buildDayRows', () => {
     const rows = buildDayRows(december, [], '2026-12-31')
     expect(rows.at(-1)?.total).toBe(60000)
     expect(new Set(rows.map((r) => r.limit))).toEqual(new Set([1935, 1936]))
+  })
+})
+
+describe('findOverspentDays', () => {
+  it('uses the limit of the period each day belongs to', () => {
+    const december = { ...november, id: 'd', startDate: '2026-12-01', endDate: '2026-12-30', amount: 90000 }
+    const days = findOverspentDays(
+      [december, november],
+      [
+        entry('2026-11-29', 'expense', 2000), // exactly the limit
+        entry('2026-11-30', 'expense', 2500), // over 20
+        entry('2026-12-01', 'expense', 2500), // under 30
+        entry('2026-12-02', 'expense', 3500), // over 30, but covered by income
+        entry('2026-12-02', 'income', 600),
+        entry('2026-12-03', 'expense', 3001),
+      ],
+      '2026-12-10',
+    )
+    expect(days).toEqual(['2026-12-03', '2026-11-30'])
+  })
+
+  it('covers every day a calendar page can show', () => {
+    expect(getCalendarRange('2026-12-30')).toEqual({ from: '2026-11-25', to: '2027-01-13' })
   })
 })
 

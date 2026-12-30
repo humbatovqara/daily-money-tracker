@@ -84,6 +84,8 @@ export function BudgetApp({ store }: BudgetAppProps) {
     <div className={styles.root}>
       {periods.length > 0 && (
         <DateBar
+          store={store}
+          periods={periods}
           date={date}
           today={today}
           isSelectable={(day) =>
