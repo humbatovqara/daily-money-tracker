@@ -24,5 +24,10 @@ export function usePeriods(store: Store, refreshKey: number) {
     await load()
   }
 
-  return { periods, failed, savePeriod }
+  const deletePeriod = async (id: string) => {
+    await store.deletePeriod(id)
+    await load()
+  }
+
+  return { periods, failed, savePeriod, deletePeriod }
 }

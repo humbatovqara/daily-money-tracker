@@ -9,4 +9,5 @@ export interface PeriodDialogProps {
   period?: Period
   defaultStart: DateString
   onSave: (draft: PeriodDraft) => Promise<void>
+  onDelete: (id: string) => Promise<void>
 }
