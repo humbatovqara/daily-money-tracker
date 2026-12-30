@@ -51,4 +51,23 @@ Supabase bu funksiyanı hələ eksperimental sayır, ona görə şifrə ilə gir
 | `src/hooks/` | məlumatın yüklənməsi və dəyişdirilməsi |
 | `src/components/` | ekranlar; `ui/` içində shadcn komponentləri |
 
+Hər komponentin öz qovluğu var, lazım olmayan fayl yaradılmır:
+
+```
+period-form/
+  index.tsx    komponentin özü
+  styles.ts    Tailwind sinifləri
+  types.ts     props tipləri
+  schema.ts    formanın yoxlanması
+```
+
+`npx shadcn add` yeni komponenti tək fayl kimi əlavə edir (`ui/ad.tsx`). Onu da qovluğa köçürmək lazımdır.
+
+## Budaqlar və deploy
+
+- `preprod`: iş və sınaq budağı. Push edəndə Vercel sınaq (Preview) ünvanı yaradır.
+- `prod`: əsl sayt. Push edəndə Vercel onu avtomatik yeniləyir.
+
+Sınaqdan keçən dəyişikliyi əsl sayta çıxarmaq: GitHub-da `preprod` → `prod` pull request aç və **Merge** et.
+
 Yoxlamalar: `npm test`, `npm run lint`, `npm run build`

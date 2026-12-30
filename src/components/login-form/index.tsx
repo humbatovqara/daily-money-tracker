@@ -1,0 +1,91 @@
+import { useState, type FormEvent } from 'react'
+import { ScanFaceIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { ErrorMessage } from '@/components/error-message'
+import { passkeySupported, signInWithPasskey } from '@/lib/passkey'
+import { styles } from './styles'
+import type { LoginFormProps } from './types'
+
+export function LoginForm({ client }: LoginFormProps) {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    setBusy(true)
+    setError('')
+    const { error } = await client.auth.signInWithPassword({ email, password })
+    setBusy(false)
+    if (error) {
+      setError(
+        error.code === 'invalid_credentials'
+          ? 'Email və ya şifrə yanlışdır'
+          : 'Daxil olmaq alınmadı. Bir az sonra yenidən cəhd et.',
+      )
+    }
+  }
+
+  async function signInWithFaceId() {
+    setBusy(true)
+    setError('')
+    const message = await signInWithPasskey(client)
+    setBusy(false)
+    if (message) setError(message)
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Daxil ol</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form className={styles.form} onSubmit={submit}>
+          <div className={styles.field}>
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              autoComplete="username"
+              required
+              className={styles.control}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
+          <div className={styles.field}>
+            <Label htmlFor="password">Şifrə</Label>
+            <Input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              className={styles.control}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </div>
+          {error && <ErrorMessage>{error}</ErrorMessage>}
+          <Button type="submit" className={styles.control} disabled={busy}>
+            Daxil ol
+          </Button>
+          {passkeySupported && (
+            <Button
+              type="button"
+              variant="outline"
+              className={styles.control}
+              disabled={busy}
+              onClick={() => void signInWithFaceId()}
+            >
+              <ScanFaceIcon /> Face ID ilə daxil ol
+            </Button>
+          )}
+        </form>
+      </CardContent>
+    </Card>
+  )
+}
