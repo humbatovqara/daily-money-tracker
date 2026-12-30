@@ -32,6 +32,16 @@ və sonradan Supabase-ə köçürülmür.
    `.env.local` faylındakı iki dəyişəni orada da əlavə et.
 2. iPhone-da saytı Safari ilə aç: **Paylaş → Ana ekrana əlavə et**.
 
+## Face ID ilə giriş (passkey)
+
+1. Supabase: **Authentication → Passkeys** bölməsində **Enable Passkey authentication** seç.
+2. **Relying Party ID**: saytın ünvanı `https://` olmadan, məsələn `ad.vercel.app`.
+   Sonradan dəyişsən, qoşulmuş Face ID-lər işləməyəcək.
+3. **Relying Party Origins**: tam ünvan, məsələn `https://ad.vercel.app`.
+4. Telefonda bir dəfə şifrə ilə daxil ol və **Face ID ilə girişi qoş** düyməsini bas.
+
+Supabase bu funksiyanı hələ eksperimental sayır, ona görə şifrə ilə giriş də qalır.
+
 ## Kodun quruluşu
 
 | Qovluq | Nə var |
@@ -40,5 +50,24 @@ və sonradan Supabase-ə köçürülmür.
 | `src/lib/store/` | məlumatın saxlanması: Supabase və ya brauzer |
 | `src/hooks/` | məlumatın yüklənməsi və dəyişdirilməsi |
 | `src/components/` | ekranlar; `ui/` içində shadcn komponentləri |
+
+Hər komponentin öz qovluğu var, lazım olmayan fayl yaradılmır:
+
+```
+period-form/
+  index.tsx    komponentin özü
+  styles.ts    Tailwind sinifləri
+  types.ts     props tipləri
+  schema.ts    formanın yoxlanması
+```
+
+`npx shadcn add` yeni komponenti tək fayl kimi əlavə edir (`ui/ad.tsx`). Onu da qovluğa köçürmək lazımdır.
+
+## Budaqlar və deploy
+
+- `preprod`: iş və sınaq budağı. Push edəndə Vercel sınaq (Preview) ünvanı yaradır.
+- `prod`: əsl sayt. Push edəndə Vercel onu avtomatik yeniləyir.
+
+Sınaqdan keçən dəyişikliyi əsl sayta çıxarmaq: GitHub-da `preprod` → `prod` pull request aç və **Merge** et.
 
 Yoxlamalar: `npm test`, `npm run lint`, `npm run build`
