@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { Button } from '@/components/ui/button'
 import { BudgetApp } from '@/components/budget-app'
 import { LoginForm } from '@/components/login-form'
+import { PasskeySetup } from '@/components/passkey-setup'
 import { LoadingMessage } from '@/components/status-message'
 import { createSupabaseStore } from '@/lib/store/supabase-store'
 
@@ -25,9 +26,10 @@ export function CloudApp({ client }: { client: SupabaseClient }) {
   return (
     <>
       <BudgetApp key={userId} store={store} />
+      <PasskeySetup client={client} />
       <Button
         variant="link"
-        className="mt-8 w-full text-muted-foreground"
+        className="mt-4 w-full text-muted-foreground"
         onClick={() => void client.auth.signOut({ scope: 'local' })}
       >
         Çıxış

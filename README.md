@@ -32,6 +32,16 @@ və sonradan Supabase-ə köçürülmür.
    `.env.local` faylındakı iki dəyişəni orada da əlavə et.
 2. iPhone-da saytı Safari ilə aç: **Paylaş → Ana ekrana əlavə et**.
 
+## Face ID ilə giriş (passkey)
+
+1. Supabase: **Authentication → Passkeys** bölməsində **Enable Passkey authentication** seç.
+2. **Relying Party ID**: saytın ünvanı `https://` olmadan, məsələn `ad.vercel.app`.
+   Sonradan dəyişsən, qoşulmuş Face ID-lər işləməyəcək.
+3. **Relying Party Origins**: tam ünvan, məsələn `https://ad.vercel.app`.
+4. Telefonda bir dəfə şifrə ilə daxil ol və **Face ID ilə girişi qoş** düyməsini bas.
+
+Supabase bu funksiyanı hələ eksperimental sayır, ona görə şifrə ilə giriş də qalır.
+
 ## Kodun quruluşu
 
 | Qovluq | Nə var |

@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { ScanFaceIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ErrorMessage } from '@/components/status-message'
+import { passkeySupported, signInWithPasskey } from '@/lib/passkey'
 
 export function LoginForm({ client }: { client: SupabaseClient }) {
   const [email, setEmail] = useState('')
@@ -25,6 +27,14 @@ export function LoginForm({ client }: { client: SupabaseClient }) {
           : 'Daxil olmaq alınmadı. Bir az sonra yenidən cəhd et.',
       )
     }
+  }
+
+  async function signInWithFaceId() {
+    setBusy(true)
+    setError('')
+    const message = await signInWithPasskey(client)
+    setBusy(false)
+    if (message) setError(message)
   }
 
   return (
@@ -62,6 +72,17 @@ export function LoginForm({ client }: { client: SupabaseClient }) {
           <Button type="submit" className="h-11" disabled={busy}>
             Daxil ol
           </Button>
+          {passkeySupported && (
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11"
+              disabled={busy}
+              onClick={() => void signInWithFaceId()}
+            >
+              <ScanFaceIcon /> Face ID ilə daxil ol
+            </Button>
+          )}
         </form>
       </CardContent>
     </Card>
