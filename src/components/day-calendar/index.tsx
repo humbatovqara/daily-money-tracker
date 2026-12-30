@@ -73,14 +73,7 @@ export function DayCalendar({
         }}
         onSelect={(day) => onSelect(fromLocalDate(day))}
       />
-      {failed ? (
-        <ErrorMessage>Günlərin qalığı yüklənmədi.</ErrorMessage>
-      ) : (
-        <p className={styles.legend}>
-          Tarixin altında günün qalığı yazılıb.{' '}
-          <span className={styles.legendOverspent}>Qırmızı</span>: limit aşılıb.
-        </p>
-      )}
+      {failed && <ErrorMessage>Günlərin qalığı yüklənmədi.</ErrorMessage>}
     </div>
   )
 }

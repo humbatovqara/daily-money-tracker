@@ -30,6 +30,11 @@ export const localStore: Store = {
       data.periods = [...data.periods.filter((p) => p.id !== period.id), period]
     })
   },
+  async deletePeriod(id) {
+    update((data) => {
+      data.periods = data.periods.filter((p) => p.id !== id)
+    })
+  },
   async listEntries(from, to) {
     return read().entries.filter((e) => from <= e.date && e.date <= to)
   },

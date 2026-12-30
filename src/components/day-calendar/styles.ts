@@ -4,6 +4,4 @@ export const styles = {
   fullWidth: 'w-full',
   balance: 'text-[0.625rem]! tabular-nums',
   overspent: '[&_button:not([data-selected-single=true])]:text-destructive',
-  legend: 'text-center text-xs text-muted-foreground',
-  legendOverspent: 'text-destructive',
 }

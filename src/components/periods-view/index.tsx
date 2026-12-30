@@ -20,6 +20,7 @@ export function PeriodsView({
   today,
   onSelectPeriod,
   onSavePeriod,
+  onDeletePeriod,
   onOpenDay,
 }: PeriodsViewProps) {
   const [dialog, setDialog] = useState<'edit' | 'new' | null>(null)
@@ -82,6 +83,7 @@ export function PeriodsView({
         period={dialog === 'edit' ? period : undefined}
         defaultStart={addDays(periods[0].endDate, 1)}
         onSave={onSavePeriod}
+        onDelete={onDeletePeriod}
       />
     </div>
   )

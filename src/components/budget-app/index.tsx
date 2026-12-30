@@ -24,7 +24,7 @@ import type { BudgetAppProps } from './types'
 /** Phones show one view at a time; wide screens show all of them side by side. */
 export function BudgetApp({ store }: BudgetAppProps) {
   const { today, refreshKey } = useClock()
-  const { periods, failed: periodsFailed, savePeriod } = usePeriods(store, refreshKey)
+  const { periods, failed: periodsFailed, savePeriod, deletePeriod } = usePeriods(store, refreshKey)
   const [view, setView] = useState<AppView>('day')
   // null follows today, so the screen moves on by itself at midnight
   const [pickedDate, setPickedDate] = useState<DateString | null>(null)
@@ -138,6 +138,7 @@ export function BudgetApp({ store }: BudgetAppProps) {
             today={today}
             onSelectPeriod={setPickedPeriodId}
             onSavePeriod={savePeriod}
+            onDeletePeriod={deletePeriod}
             onOpenDay={openDay}
           />
         </section>
