@@ -1,54 +1,58 @@
 import { useState } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, PencilIcon, PlusIcon } from 'lucide-react'
+import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon, PencilIcon, PlusIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { LoadingMessage } from '@/components/loading-message'
 import { PeriodDialog } from '@/components/period-dialog'
 import { PeriodTable } from '@/components/period-table'
-import { findPeriod } from '@/lib/budget'
+import { SlideIn } from '@/components/slide-in'
 import { addDays, formatDay } from '@/lib/date'
 import { formatMoney } from '@/lib/money'
 import { styles } from './styles'
 import type { PeriodsViewProps } from './types'
 
 export function PeriodsView({
-  store,
   periods,
+  period,
+  entries,
   today,
-  refreshKey,
+  onSelectPeriod,
   onSavePeriod,
+  onOpenDay,
+  onBack,
 }: PeriodsViewProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [dialog, setDialog] = useState<'edit' | 'new' | null>(null)
-
-  const selected =
-    periods.find((p) => p.id === selectedId) ?? findPeriod(periods, today) ?? periods[0]
-  const index = periods.indexOf(selected)
+  const index = periods.indexOf(period)
   const older = periods[index + 1]
   const newer = periods[index - 1]
 
   return (
     <div className={styles.root}>
+      <Button variant="ghost" className={styles.back} onClick={onBack}>
+        <ArrowLeftIcon /> Geri
+      </Button>
+
       <div className={styles.navigation}>
         <Button
           variant="ghost"
           className={styles.navButton}
           aria-label="Əvvəlki dövr"
           disabled={!older}
-          onClick={() => setSelectedId(older.id)}
+          onClick={() => onSelectPeriod(older.id)}
         >
           <ChevronLeftIcon />
         </Button>
         <div className={styles.heading}>
           <h1 className={styles.dates}>
-            {formatDay(selected.startDate)} – {formatDay(selected.endDate)}
+            {formatDay(period.startDate)} – {formatDay(period.endDate)}
           </h1>
-          <p className={styles.amount}>{formatMoney(selected.amount)}</p>
+          <p className={styles.amount}>{formatMoney(period.amount)}</p>
         </div>
         <Button
           variant="ghost"
           className={styles.navButton}
           aria-label="Növbəti dövr"
           disabled={!newer}
-          onClick={() => setSelectedId(newer.id)}
+          onClick={() => onSelectPeriod(newer.id)}
         >
           <ChevronRightIcon />
         </Button>
@@ -63,19 +67,19 @@ export function PeriodsView({
         </Button>
       </div>
 
-      <PeriodTable
-        key={selected.id}
-        store={store}
-        period={selected}
-        today={today}
-        refreshKey={refreshKey}
-      />
+      {entries ? (
+        <SlideIn key={period.id}>
+          <PeriodTable period={period} entries={entries} today={today} onOpenDay={onOpenDay} />
+        </SlideIn>
+      ) : (
+        <LoadingMessage />
+      )}
 
       <PeriodDialog
         open={dialog !== null}
         onClose={() => setDialog(null)}
         periods={periods}
-        period={dialog === 'edit' ? selected : undefined}
+        period={dialog === 'edit' ? period : undefined}
         defaultStart={addDays(periods[0].endDate, 1)}
         onSave={onSavePeriod}
       />

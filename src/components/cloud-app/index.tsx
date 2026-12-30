@@ -1,40 +1,23 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { BudgetApp } from '@/components/budget-app'
-import { LoginForm } from '@/components/login-form'
-import { PasskeySetup } from '@/components/passkey-setup'
+import { useEffect, useState } from 'react'
+import type { User } from '@supabase/supabase-js'
 import { LoadingMessage } from '@/components/loading-message'
-import { createSupabaseStore } from '@/lib/store/supabase-store'
-import { styles } from './styles'
+import { LoginForm } from '@/components/login-form'
+import { SignedInApp } from '@/components/signed-in-app'
 import type { CloudAppProps } from './types'
 
 /** Asks for sign-in, then runs the app on Supabase data. */
 export function CloudApp({ client }: CloudAppProps) {
   // undefined while the saved session is being read
-  const [userId, setUserId] = useState<string | null | undefined>(undefined)
-  const store = useMemo(() => createSupabaseStore(client), [client])
+  const [user, setUser] = useState<User | null | undefined>(undefined)
 
   useEffect(() => {
     const { data } = client.auth.onAuthStateChange((_event, session) => {
-      setUserId(session?.user.id ?? null)
+      setUser(session?.user ?? null)
     })
     return () => data.subscription.unsubscribe()
   }, [client])
 
-  if (userId === undefined) return <LoadingMessage />
-  if (userId === null) return <LoginForm client={client} />
-
-  return (
-    <>
-      <BudgetApp key={userId} store={store} />
-      <PasskeySetup client={client} />
-      <Button
-        variant="link"
-        className={styles.signOut}
-        onClick={() => void client.auth.signOut({ scope: 'local' })}
-      >
-        Çıxış
-      </Button>
-    </>
-  )
+  if (user === undefined) return <LoadingMessage />
+  if (user === null) return <LoginForm client={client} />
+  return <SignedInApp key={user.id} client={client} email={user.email ?? ''} />
 }

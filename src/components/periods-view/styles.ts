@@ -1,5 +1,6 @@
 export const styles = {
   root: 'flex flex-col gap-4',
+  back: '-ml-2 h-10 self-start px-2',
   navigation: 'flex items-center justify-between',
   navButton: 'size-11',
   heading: 'text-center',

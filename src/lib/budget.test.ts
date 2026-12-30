@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { buildDayRows, findOverlap, type Entry, type Period } from './budget'
-import { countDays, formatDay, getMonthLaterEnd } from './date'
+import {
+  countDays,
+  formatDay,
+  formatRelativeDay,
+  fromLocalDate,
+  getMonthLaterEnd,
+  toLocalDate,
+} from './date'
 import { formatMoney, parseAmount } from './money'
 
 const november: Period = { id: 'p', startDate: '2026-11-01', endDate: '2026-11-30', amount: 60000 }
@@ -57,6 +64,12 @@ describe('periods', () => {
 
   it('writes dates in Azerbaijani', () => {
     expect(formatDay('2026-11-01')).toBe('1 noyabr')
+    expect(formatRelativeDay('2026-11-01', '2026-11-01')).toBe('Bu gün, 1 noyabr')
+    expect(formatRelativeDay('2026-10-31', '2026-11-01')).toBe('Dünən, 31 oktyabr')
+  })
+
+  it('converts calendar dates without shifting the day', () => {
+    expect(fromLocalDate(toLocalDate('2026-03-29'))).toBe('2026-03-29')
   })
 
   it('finds overlaps but ignores the period being edited', () => {
