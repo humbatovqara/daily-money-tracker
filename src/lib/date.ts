@@ -30,6 +30,15 @@ export function countDays(start: DateString, end: DateString): number {
   return Math.round((toUtc(end) - toUtc(start)) / DAY_MS) + 1
 }
 
+/** The month of that date plus the neighbouring days a calendar page can show. */
+export function getCalendarRange(date: DateString): { from: DateString; to: DateString } {
+  const [year, month] = date.split('-').map(Number)
+  return {
+    from: addDays(fromUtc(Date.UTC(year, month - 1, 1)), -6),
+    to: addDays(fromUtc(Date.UTC(year, month, 0)), 13),
+  }
+}
+
 /** Last day of a one-month period: 5 Nov -> 4 Dec, 1 Nov -> 30 Nov. */
 export function getMonthLaterEnd(start: DateString): DateString {
   const [year, month, day] = start.split('-').map(Number)

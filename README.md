@@ -71,9 +71,13 @@ period-form/
 
 ## Budaqlar və deploy
 
-- `preprod`: iş və sınaq budağı. Push edəndə Vercel sınaq (Preview) ünvanı yaradır.
-- `prod`: əsl sayt. Push edəndə Vercel onu avtomatik yeniləyir.
+| Budaq | Mühit |
+|---|---|
+| `main` | development: yeni işlər burada görülür |
+| `preprod` | test: sayta çıxmazdan əvvəl yoxlanır |
+| `prod` | real mühit: push və ya merge edəndə sayt avtomatik yenilənir |
 
-Sınaqdan keçən dəyişikliyi əsl sayta çıxarmaq: GitHub-da `preprod` → `prod` pull request aç və **Merge** et.
+Dəyişiklik bu ardıcıllıqla gedir: `main` → `preprod` → `prod`. Hər keçid üçün GitHub-da pull request aç və
+**Merge** et. `main` və `preprod` üçün Vercel ayrıca sınaq (Preview) ünvanı yaradır.
 
 Yoxlamalar: `npm test`, `npm run lint`, `npm run build`

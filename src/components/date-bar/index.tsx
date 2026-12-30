@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { az } from 'react-day-picker/locale'
 import { CalendarDaysIcon, ChevronLeftIcon, ChevronRightIcon, Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { addDays, formatRelativeDay, fromLocalDate, toLocalDate } from '@/lib/date'
+import { DayCalendar } from '@/components/day-calendar'
+import { addDays, formatRelativeDay } from '@/lib/date'
 import { styles } from './styles'
 import type { DateBarProps } from './types'
 
-export function DateBar({ date, today, isSelectable, onSelect }: DateBarProps) {
+export function DateBar(props: DateBarProps) {
+  const { date, today, isSelectable, onSelect } = props
   const [open, setOpen] = useState(false)
   const previous = addDays(date, -1)
   const next = addDays(date, 1)
@@ -31,18 +31,11 @@ export function DateBar({ date, today, isSelectable, onSelect }: DateBarProps) {
             <CalendarDaysIcon /> {formatRelativeDay(date, today)}
           </PopoverTrigger>
           <PopoverContent className={styles.popover}>
-            <Calendar
-              mode="single"
-              required
-              locale={az}
-              className={styles.calendar}
-              defaultMonth={toLocalDate(date)}
-              endMonth={toLocalDate(today)}
-              selected={toLocalDate(date)}
-              disabled={(day) => !isSelectable(fromLocalDate(day))}
+            <DayCalendar
+              {...props}
               onSelect={(day) => {
                 setOpen(false)
-                onSelect(fromLocalDate(day))
+                onSelect(day)
               }}
             />
           </PopoverContent>

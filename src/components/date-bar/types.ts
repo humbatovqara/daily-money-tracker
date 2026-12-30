@@ -1,9 +1,4 @@
-import type { DateString } from '@/lib/date'
+import type { DayCalendarProps } from '@/components/day-calendar/types'
 
-export interface DateBarProps {
-  date: DateString
-  today: DateString
-  /** Whether a day can be opened: not in the future and inside a period. */
-  isSelectable: (date: DateString) => boolean
-  onSelect: (date: DateString) => void
-}
+/** The bar passes everything on to the calendar it opens. */
+export type DateBarProps = DayCalendarProps
